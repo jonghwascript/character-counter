@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <link
+      rel="icon"
+      href="assets/images/favicon-32x32.png"
+    />
+    <link
+      rel="stylesheet"
+      href="design-tokens.css"
+    />
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    />
+    <script
+      src="app.js"
+      defer
+    ></script>
+    <title>Character Counter</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <img
+        class="site-header__logo" id="logo"
+        src="assets/images/logo-dark-theme.svg"
+        alt="Character Counter"
+      />
+      <button
+        class="site-header__toggle" id="theme"
+        aria-label="Switch to light theme"
+      >
+        <img
+          src="assets/images/icon-sun.svg"
+          alt=""
+        />
+      </button>
+    </header>
+    <main class="counter">
+      <h1 class="counter__title">Analyze your text in real-time.</h1>
+      <textarea
+        class="counter__input" id="editor"
+        aria-label="Text to analyze"
+        placeholder="Start typing here... (or paste your text)"
+        aria-describedby="warning"
+      ></textarea>
+      <p
+        class="counter__warning" id="warning"
+        role="status"
+      ></p>
+      <div class="counter__options">
+        <label class="counter__option"
+          ><input
+            type="checkbox"
+            id="exclude"
+          />Exclude Spaces</label
+        >
+        <div class="counter__limit-option">
+          <label class="counter__option"
+            ><input
+              type="checkbox"
+              id="limited"
+            />Set Character Limit</label
+          >
+          <input
+            class="counter__limit" id="limit"
+            type="number"
+            min="1"
+            step="1"
+            value="300"
+            aria-label="Character limit"
+            aria-describedby="limit-error"
+            hidden
+          />
+        </div>
+        <span class="counter__reading-time"
+          >Approx. reading time: <span id="time">0 minute</span></span
+        >
+      </div>
+      <p class="counter__warning" id="limit-error" role="status"></p>
+      <p class="visually-hidden" id="stats-summary" role="status"></p>
+      <section
+        class="statistics"
+        aria-label="Text statistics"
+      >
+        <div class="statistics__card statistics__card--characters">
+          <strong class="statistics__value" id="characters">00</strong
+          ><span
+            >Total Characters
+            <small
+              id="qualifier"
+              hidden
+              >(no space)</small
+            ></span
+          >
+        </div>
+        <div class="statistics__card statistics__card--words"><strong class="statistics__value" id="words">00</strong>Word Count</div>
+        <div class="statistics__card statistics__card--sentences"><strong class="statistics__value" id="sentences">00</strong>Sentence Count</div>
+      </section>
+      <section class="letter-density" aria-labelledby="density-title">
+        <h2 class="letter-density__title" id="density-title">Letter Density</h2>
+        <p id="empty">
+          No characters found. Start typing to see letter density.
+        </p>
+        <ul class="letter-density__list" id="density"></ul>
+        <button
+          class="letter-density__toggle" id="more"
+          aria-controls="density"
+          aria-expanded="false"
+          hidden
+        >
+          See more letters
+        </button>
+      </section>
+    </main>
+  </body>
+</html>
