@@ -10,6 +10,7 @@ Type or paste text to see character, word, and sentence counts, estimated readin
 - [Run locally](#run-locally)
 - [Deploy to GitHub Pages](#deploy-to-github-pages)
 - [Implementation](#implementation)
+- [What I learned](#what-i-learned)
 - [AI collaboration and testing](#ai-collaboration-and-testing)
 
 ## Features
@@ -48,6 +49,15 @@ In the repository settings, open **Pages** and select **GitHub Actions** as the 
 - **Text segmentation.** JavaScript's `Intl.Segmenter` identifies grapheme clusters and sentence boundaries. For example, the emoji `👍🏽` counts as one character. The word counter counts groups of non-whitespace characters separated by whitespace. [Counting logic](./app.js)
 - **Responsive layout.** The statistics cards stack vertically on mobile. At 768px, CSS Grid places all three cards in one row. At 1440px, card padding and section spacing adjust to match the desktop design. [Stylesheet](./styles.css)
 - **Accessibility.** The text box keeps a visible keyboard focus outline when the character-limit warning is active. On-screen counts update immediately, and the screen reader summary updates after an 800 ms pause in typing. [Page markup](./index.html)
+
+**Keyboard and pointer checks.** Native controls follow page order. To verify keyboard-only operation, use Tab and Shift+Tab to move between controls. Activate the theme button with Enter or Space, type `abcdef` in the text box, toggle each checkbox with Space, enter a character limit, then expand and collapse **See more letters** with Enter or Space. The limit field joins the tab order when enabled, and the letter toggle appears after six distinct letters.
+
+A markup and CSS review confirmed that every control shares a visible keyboard focus outline. To check pointer feedback in both themes, hover over the same controls. Both buttons use a brightness filter, and the text box changes background. The checkbox labels show a pointer cursor. The number field relies on the browser’s default hover behavior. [Interaction styles](./styles.css)
+
+## What I learned
+
+- Counting `👍🏽` helped me understand grapheme clusters. Even counting Unicode code points gives two for that emoji, while a reader sees one character. Next time I’d start with examples like this and a Korean syllable written with separate jamo to define what the counter should count.
+- I practiced choosing when to announce a result. Resetting the 800 ms timer on each keystroke lets the visible count stay current while the screen reader summary waits for a pause. I’d test that delay with screen reader users, especially when typing past the character limit also triggers a warning.
 
 ## AI collaboration and testing
 
