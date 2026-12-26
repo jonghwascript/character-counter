@@ -49,6 +49,7 @@
         placeholder="Start typing here... (or paste your text)"
         aria-describedby="warning"
       ></textarea>
+      <!-- 변경된 내용을 스크린 리더에 자동으로 안내 -->
       <p
         class="counter__warning" id="warning"
         role="status"
@@ -99,8 +100,12 @@
             ></span
           >
         </div>
-        <div class="statistics__card statistics__card--words"><strong class="statistics__value" id="words">00</strong>Word Count</div>
-        <div class="statistics__card statistics__card--sentences"><strong class="statistics__value" id="sentences">00</strong>Sentence Count</div>
+        <div class="statistics__card statistics__card--words">
+          <strong class="statistics__value" id="words">00</strong>Word Count
+        </div>
+        <div class="statistics__card statistics__card--sentences">
+          <strong class="statistics__value" id="sentences">00</strong>Sentence Count
+        </div>
       </section>
       <section class="letter-density" aria-labelledby="density-title">
         <h2 class="letter-density__title" id="density-title">Letter Density</h2>

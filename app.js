@@ -5,6 +5,7 @@ const limited = byId("limited");
 const limit = byId("limit");
 const more = byId("more");
 const theme = byId("theme");
+// 사용자가 인식하는 글자수
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 const sentences = new Intl.Segmenter(undefined, { granularity: "sentence" });
 let expanded = false;
@@ -19,6 +20,7 @@ function showTheme(light) {
   document.documentElement.dataset.theme = light ? "light" : "dark";
   byId("logo").src = "assets/images/logo-" + (light ? "light" : "dark") + "-theme.svg";
   theme.firstElementChild.src = "assets/images/icon-" + (light ? "moon" : "sun") + ".svg";
+  // 테마가 변경되면 aria-label도 함께 변경해야 한다.
   theme.setAttribute("aria-label", "Switch to " + (light ? "dark" : "light") + " theme");
 }
 
@@ -34,6 +36,7 @@ theme.onclick = () => {
 };
 
 function renderDensity(text) {
+  // 한글 등 조합 가능한 문자를 정규화하고 대문자로 통일한 뒤, 유니코드 글자만 빈도 계산에 포함한다.
   const letters = text.normalize().toLocaleUpperCase().match(/\p{L}/gu) || [];
   const counts = new Map();
   for (const letter of letters) counts.set(letter, (counts.get(letter) || 0) + 1);
@@ -66,9 +69,11 @@ function renderDensity(text) {
 
 function update(event) {
   const text = editor.value;
+  // 공백 제외 옵션은 글자 수에만 적용한다. 단어와 문장은 원문을 기준으로 센다.
   const countedText = exclude.checked ? text.replace(/\s/gu, "") : text;
   const characters = [...graphemes.segment(countedText)].length;
   const words = (text.match(/\S+/gu) || []).length;
+  // 구두점이나 공백만 있는 구간은 문장 수에서 제외한다.
   const sentenceCount = [...sentences.segment(text)].filter(item => /[\p{L}\p{N}]/u.test(item.segment)).length;
   for (const [id, count] of [["characters", characters], ["words", words], ["sentences", sentenceCount]]) {
     byId(id).textContent = String(count).padStart(2, "0");
@@ -86,6 +91,7 @@ function update(event) {
   editor.setAttribute("aria-invalid", String(exceeded));
   setStatus("warning", exceeded ? "Limit reached! Your text exceeds " + limit.value + " characters." : "");
   if (event && (event.target === editor || event.target === exclude)) {
+    // 연속 입력 중에는 타이머를 갱신해 스크린 리더가 마지막 통계만 읽도록 한다.
     clearTimeout(summaryTimer);
     summaryTimer = setTimeout(() => {
       setStatus("stats-summary", `Characters: ${characters}. Words: ${words}. Sentences: ${sentenceCount}.`);
