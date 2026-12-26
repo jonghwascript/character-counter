@@ -5,6 +5,7 @@ Type or paste text to see character, word, and sentence counts, estimated readin
 ## Table of contents
 
 - [Features](#features)
+- [Built with](#built-with)
 - [Desktop screenshot](#desktop-screenshot)
 - [Links](#links)
 - [Run locally](#run-locally)
@@ -20,6 +21,13 @@ Type or paste text to see character, word, and sentence counts, estimated readin
 - **Reading time** is estimated at 200 words per minute.
 - **Letter density** shows how often each Unicode letter appears and its share of all letters in the text. Uppercase and lowercase letters count together. The five most frequent letters appear first. Select **See more letters** to view the rest.
 - **Light and dark themes** follow your system preference on the first visit. The app saves your chosen theme in the browser for future visits.
+
+## Built with
+
+- **HTML** for the text editor, labeled inputs, and buttons.
+- **CSS** with Flexbox, Grid, and mobile-first media queries for the responsive layout.
+- **JavaScript** for live statistics, using `Intl.Segmenter` to count grapheme clusters and sentences.
+- **Browser APIs** for theme preferences. `matchMedia()` reads the system color scheme, and `localStorage` remembers the selected theme.
 
 ## Desktop screenshot
 
